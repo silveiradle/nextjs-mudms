@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+
+# Nunca suba esses arquivos para o Git
+.env
+.env.local
+.env.*.local
