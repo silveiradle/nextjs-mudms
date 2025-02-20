@@ -11,7 +11,7 @@ const Download = () => {
             <p className="text-text text-sm">Acesse o nosso servidor baixando e instalando o client.</p>
 
             <Button
-                onClick={() => window.open("https://www.mediafire.com/file/dn4bet172f7oznn/MU_Dimension_Setup.exe/file")}
+                onClick={() => window.open("https://www.mediafire.com/file/49ehf320cnixplh/MU_Dimension_Setup.exe/file")}
                 className="animate-bounce">
                 Baixar instalador
             </Button>

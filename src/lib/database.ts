@@ -27,11 +27,14 @@ export async function getDbConnection(): Promise<sql.ConnectionPool> {
     poolPromise = sql
       .connect(config)
       .then((pool) => {
-        console.log("[Database] Conectado ao SQL Server");
+        console.log("[Database] Realizando query no banco de dados.");
         return pool;
       })
       .catch((error) => {
-        console.error("[Database] Erro ao conectar:", error);
+        console.error(
+          "[Database] Erro ao conectar com o banco de dados. ",
+          error
+        );
         throw new Error("Erro 390"); // Falha na conexao com o DB
       });
   }

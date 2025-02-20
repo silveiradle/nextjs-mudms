@@ -26,16 +26,14 @@ export async function GET(req: NextRequest) {
         "SELECT TOP 3 Name, Class, ResetCount FROM Character ORDER BY ResetCount DESC"
       );
 
-    const ranking = result.recordset?.map((player) => ({
-      name: player.Name,
-      class: player.Class,
-      count: player.ResetCount,
-    })) || [];
-
-    console.log("[API] Ranking retornado:", ranking);
+    const ranking =
+      result.recordset?.map((player) => ({
+        name: player.Name,
+        class: player.Class,
+        count: player.ResetCount,
+      })) || [];
 
     return NextResponse.json({ ranking }, { status: 200 });
-
   } catch (error: any) {
     console.error(`[API] Erro ao buscar ranking de resets: ${error.message}`);
 

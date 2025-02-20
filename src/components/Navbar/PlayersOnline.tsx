@@ -32,10 +32,6 @@ const PlayersOnline = () => {
         }
 
         fetchOnlinePlayers();
-
-        const interval = setInterval(fetchOnlinePlayers, 5000);
-
-        return () => clearInterval(interval);
     })
 
     return (
