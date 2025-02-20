@@ -7,8 +7,8 @@ export async function GET(req: NextRequest) {
   const accessError = restrictAccess(req);
   if (accessError) return accessError;
 
-  // const limitError = await limiter(req);
-  // if (limitError) return limitError;
+  const limitError = await limiter(req);
+  if (limitError) return limitError;
 
   try {
     const pool = await getDbConnection();

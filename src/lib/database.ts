@@ -23,16 +23,17 @@ const config: sql.config = {
 let poolPromise: Promise<sql.ConnectionPool>;
 
 export async function getDbConnection(): Promise<sql.ConnectionPool> {
+  console.log("[DB] Tentando conectar com o banco de dados...");
   if (!poolPromise) {
     poolPromise = sql
       .connect(config)
       .then((pool) => {
-        console.log("[Database] Realizando query no banco de dados.");
+        console.log("[DB] Conectado! Tentanod realizar query.");
         return pool;
       })
       .catch((error) => {
         console.error(
-          "[Database] Erro ao conectar com o banco de dados. ",
+          "[DB] Não foi possível conectar com o banco de dados. ",
           error
         );
         throw new Error("Erro 390"); // Falha na conexao com o DB
