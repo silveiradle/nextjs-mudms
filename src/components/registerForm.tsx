@@ -20,6 +20,18 @@ const RegisterForm = () => {
     const [error, setError] = useState<string | null>(null);
     const [success, setSuccess] = useState<boolean | null>(null);
 
+    const isFormValid = useCallback((): boolean => {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        return (
+            formData.login.length > 0 &&
+            emailRegex.test(formData.email) &&
+            formData.password.length >= 6 &&
+            formData.confirmPassword.length >= 6 &&
+            formData.password === formData.confirmPassword
+        );
+    }, [formData]);
+
     const handleInputChange = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = event.target;
         setFormData((prev) => ({ ...prev, [name]: value }));
@@ -56,19 +68,7 @@ const RegisterForm = () => {
         } finally {
             setLoading(false);
         }
-    }, [formData]);
-
-    const isFormValid = (): boolean => {
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-        return (
-            formData.login.length > 0 &&
-            emailRegex.test(formData.email) &&
-            formData.password.length >= 6 &&
-            formData.confirmPassword.length >= 6 &&
-            formData.password === formData.confirmPassword
-        );
-    };
+    }, [formData, isFormValid]);
 
     const inputFields = useMemo(() => [
         { label: "Login", name: "login", type: "text", placeholder: "Digite o seu login..." },

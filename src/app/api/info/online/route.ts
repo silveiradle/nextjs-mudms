@@ -22,9 +22,9 @@ export async function GET(req: NextRequest) {
     const onlineCount = result.recordset?.[0]?.onlineCount || 0;
 
     return NextResponse.json({ online: onlineCount }, { status: 200 });
-  } catch (error: any) {
+  } catch (error) {
     console.error(
-      `[API] Erro interno ao buscar jogadores online: ${error.message}`
+      `[API] Erro interno ao buscar jogadores online: ${error}`
     );
 
     return NextResponse.json(

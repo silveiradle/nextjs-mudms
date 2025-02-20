@@ -39,8 +39,8 @@ export async function GET(req: NextRequest) {
       },
       { status: 200 }
     );
-  } catch (error: any) {
-    console.error(`[API] Erro ao buscar ranking de Master Resets: ${error.message}`);
+  } catch (error) {
+    console.error(`[API] Erro ao buscar ranking de Master Resets: ${error}`);
     return NextResponse.json(
       { error: "Ocorreu um erro inesperado. Tente novamente mais tarde." },
       { status: 500 }

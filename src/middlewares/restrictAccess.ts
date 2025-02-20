@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
-export function restrictAccess(req: NextRequest) {
+export function restrictAccess(req: NextRequest): NextResponse | null {
   const origin = req.headers.get("referer") || req.headers.get("origin");
-
   const clientIp = req.headers.get("x-forwarded-for") || "IP desconhecido";
 
   if (!origin || !origin.includes(process.env.NEXT_PUBLIC_BASE_URL as string)) {
@@ -15,5 +14,5 @@ export function restrictAccess(req: NextRequest) {
     );
   }
 
-  return;
+  return null;
 }

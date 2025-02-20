@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 const PlayersOnline = () => {
 
     const [playersOnline, setPlayersOnline] = useState<number | null>(null);
-    const [isLoadingPlayers, setLoadingPlayers] = useState<Boolean>(true);
+    const [isLoadingPlayers, setLoadingPlayers] = useState<boolean>(true);
 
     useEffect(() => {
         async function fetchOnlinePlayers() {

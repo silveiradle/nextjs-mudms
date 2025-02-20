@@ -26,9 +26,9 @@ const Ranking = () => {
                 const data = await response.json();
                 
                 setRanking(data.ranking);
-            } catch (err: any) {
+            } catch (err) {
                 console.error("Erro ao carregar o ranking:", err);
-                setError(err.message || "Erro ao carregar ranking.");
+                setError(err as string);
             } finally {
                 setIsLoading(false);
             }

@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback } from "react";
-import { smoothScrollTo } from "../../utils/smoothScrollTo"; 
+import Image from "next/image";
+import { smoothScrollTo } from "../../utils/smoothScrollTo";
 import PlayersOnline from "./PlayersOnline";
 
 const Navbar = () => {
@@ -13,13 +13,13 @@ const Navbar = () => {
         { ref: "downloads", label: "Download" },
     ];
 
-    const handleScroll = useCallback((id: string) => {
+    const handleScroll = (id: string) => {
         const section = document.getElementById(id);
         if (section) {
             const offsetTop = section.offsetTop;
             smoothScrollTo(offsetTop);
         }
-    }, [smoothScrollTo]);
+    };
 
     return (
         <nav
@@ -28,7 +28,7 @@ const Navbar = () => {
             aria-label="Menu de Navegação"
         >
             <div className="flex flex-row items-center justify-center">
-                <img src="/assets/images/logo.png" className="h-10 w-10" alt="Logo MU Dimension" />
+                <Image src="/assets/images/logo.png" className="h-10 w-10" alt="Logo MU Dimension" />
                 <span className="font-bold text-white inline-flex gap-1">
                     MU <span className="text-accent">DIMENSION</span>
                 </span>

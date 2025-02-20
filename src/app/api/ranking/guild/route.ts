@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: "Sem Guilds no Ranking." }, { status: 404 });
     }
 
-    const guilds = result.recordset.map((guild: any) => ({
+    const guilds = result.recordset.map((guild) => ({
       name: guild.G_Name,
       leader: guild.G_Master,
       score: guild.G_Score,
@@ -31,8 +31,8 @@ export async function GET(req: NextRequest) {
     }));
 
     return NextResponse.json({ guilds }, { status: 200 });
-  } catch (error: any) {
-    console.error(`[API] Erro ao buscar ranking de guilds: ${error.message}`);
+  } catch (error) {
+    console.error(`[API] Erro ao buscar ranking de guilds: ${error}`);
     return NextResponse.json(
       { error: "Ocorreu um erro ao buscar o ranking. Tente novamente mais tarde." },
       { status: 500 }

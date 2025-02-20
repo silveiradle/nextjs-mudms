@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 interface DetailLabelProps {
     label: string;
     value: string | number;
@@ -17,7 +19,7 @@ const DetailLabel: React.FC<DetailLabelProps> = ({ label, value }) => {
 
     return (
         <div className="flex items-center gap-4">
-            <img src={"/assets/images/chaos.png"} className="h-[16px] w-[16px]" alt="Chaos" />
+            <Image src="/assets/images/chaos.png" className="h-[16px] w-[16px]" alt="Chaos" />
 
             <dl className="flex items-center gap-2" aria-label="Detalhe do Servidor">
                 <dt className="text-gray-500 font-semibold">{label}:</dt>

@@ -1,7 +1,7 @@
 import { getDbConnection } from "@/lib/database";
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 
-export async function GET(req: NextRequest) {
+export async function GET() {
   try {
     const pool = await getDbConnection();
 
@@ -21,7 +21,7 @@ export async function GET(req: NextRequest) {
       { status: 200 }
     );
   } catch (error) {
-    console.error(`[Teste] Erro interno ao buscar dados`);
+    console.error(`[Teste] Erro interno ao buscar dados: ${error}`);
 
     return NextResponse.json(
       { error: "Ocorreu um erro inesperado. Tente novamente mais tarde." },

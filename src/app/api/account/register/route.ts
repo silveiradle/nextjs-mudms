@@ -17,7 +17,7 @@ const registerSchema = z.object({
   email: z.string().email("Email inválido."),
 });
 
-export async function POST(req: NextRequest) {
+export async function POST(req: NextRequest): Promise<NextResponse> {
   const accessError = restrictAccess(req);
   if (accessError) return accessError;
 
@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
     if (result.recordset.length > 0) {
       console.warn(`[API] Tentativa de duplicação bloqueada.`);
       return NextResponse.json(
-        { error: "Erro ao registrar usuário." },
+        { error: "Usuário já existe." },
         { status: 400 }
       );
     }
@@ -91,8 +91,8 @@ export async function POST(req: NextRequest) {
       { success: "Usuário registrado com sucesso!" },
       { status: 201 }
     );
-  } catch (err: any) {
-    console.error(`[API] Erro no servidor: ${err.message}`);
+  } catch (err) {
+    console.error(`[API] Erro no servidor: ${err}`);
     return NextResponse.json({ error: "Erro no servidor." }, { status: 500 });
   }
 }

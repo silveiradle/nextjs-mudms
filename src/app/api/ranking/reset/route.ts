@@ -34,8 +34,8 @@ export async function GET(req: NextRequest) {
       })) || [];
 
     return NextResponse.json({ ranking }, { status: 200 });
-  } catch (error: any) {
-    console.error(`[API] Erro ao buscar ranking de resets: ${error.message}`);
+  } catch (error) {
+    console.error(`[API] Erro ao buscar ranking de resets: ${error}`);
 
     return NextResponse.json(
       { ranking: [], error: "Erro ao buscar ranking" },

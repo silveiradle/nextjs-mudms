@@ -7,14 +7,16 @@ const rateLimiter = new RateLimiterMemory({
   duration: 15 * 60, // Tempo de reset: 15 minutos
 });
 
-export default async function limiter(req: NextRequest) {
+export default async function limiter(req: NextRequest): Promise<NextResponse> {
   try {
     const ip = req.headers.get("x-forwarded-for") || "127.0.0.1";
 
     console.log(`[RateLimiter] Tentando acessar com IP: ${ip}`);
 
     await rateLimiter.consume(ip);
-    return null;
+
+    // Retorna um NextResponse para garantir compatibilidade
+    return NextResponse.next();
   } catch (error) {
     console.error("[RateLimiter] Limite excedido:", error);
 
