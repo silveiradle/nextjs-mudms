@@ -13,6 +13,8 @@ const Navbar = () => {
         { ref: "downloads", label: "Download" },
     ];
 
+    const discordLink = process.env.NEXT_PUBLIC_DISCORD_LINK;
+
     const handleScroll = (id: string) => {
         const section = document.getElementById(id);
         if (section) {
@@ -28,7 +30,10 @@ const Navbar = () => {
             aria-label="Menu de Navegação"
         >
             <div className="flex flex-row items-center justify-center">
-                <Image src="/assets/images/logo.png" className="h-10 w-10" alt="Logo MU Dimension" />
+                <Image
+                    width={45}
+                    height={45}
+                    src="/assets/images/logo.png" className="h-10 w-10" alt="Logo MU Dimension" />
                 <span className="font-bold text-white inline-flex gap-1">
                     MU <span className="text-accent">DIMENSION</span>
                 </span>
@@ -46,7 +51,7 @@ const Navbar = () => {
                     </li>
                 ))}
                 <button
-                    onClick={() => window.open("https://discord.gg/V78dMdmx", "_blank", "noopener,noreferrer")}
+                    onClick={() => window.open(discordLink, "_blank", "noopener,noreferrer")}
                     className="hover:border-b-[1px] px-4 border-accent rounded-md transition-colors focus:outline-none focus:border-b-[1px] cursor-pointer hover:bg-accent-hover hover:text-white"
                 >
                     Discord

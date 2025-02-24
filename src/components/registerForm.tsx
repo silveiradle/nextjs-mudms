@@ -121,7 +121,7 @@ const RegisterForm = () => {
 
                 <hr className="text-border" />
 
-                {error && <p className="text-red-500">{error}</p>}
+                {error && <p className="bg-red-500 text-white px-2 py-1 rounded-sm">{error}</p>}
                 {success && <p className="text-green-500">Conta criada com sucesso!</p>}
 
                 <Button disabled={loading || !isFormValid()}>
@@ -137,6 +137,9 @@ const RegisterForm = () => {
 export default RegisterForm;
 
 const SuccessResult = () => {
+    const downloadLink = process.env.NEXT_PUBLIC_CLIENT_LINK;
+    const discordLink = process.env.NEXT_PUBLIC_DISCORD_LINK;
+
     return (
         <span className="flex flex-col gap-4 items-center">
             <Lottie options={{ animationData: SuccessLottie, loop: false }} style={{ background: "transparent", width: "300px", height: "300px" }} />
@@ -144,12 +147,12 @@ const SuccessResult = () => {
             <p className="text-text hidden lg:flex">Você está a um passo de entrar nessa aventura!</p>
             <p className="text-white">Baixe nosso instalador e comece sua jornada!</p>
 
-            <Button onClick={() => window.open("https://drive.google.com/file/d/1aTFSULuQnLYLu1dfeY3ykWwxwK1vZdwn/view?usp=sharing")}>
+            <Button onClick={() => window.open(downloadLink, "_blank")}>
                 Baixar instalador
             </Button>
 
             <p className="text-text hidden lg:flex">Acesse nosso Discord!</p><button
-                onClick={() => window.open("https://discord.gg/V78dMdmx", "_blank", "noopener,noreferrer")}
+                onClick={() => window.open(discordLink, "_blank", "noopener,noreferrer")}
                 className="w-fit my-8 animate-bounce px-4 py-2 rounded-md border-[1px] border-accent text-white flex flex-row items-center justify-center gap-4 hover:bg-accent transition-colors hover:cursor-pointer"
             >
                 <Image

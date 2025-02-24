@@ -1,6 +1,6 @@
 "use client";
-import Image from "next/image";
-import RegisterForm from "./registerForm";
+import Image from "next/image";  
+import RegisterForm from "./RegisterForm";
 
 const Hero = () => {
     return (

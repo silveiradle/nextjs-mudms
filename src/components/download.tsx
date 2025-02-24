@@ -1,7 +1,9 @@
 "use client"
+
 import Button from "./Button"
 
 const Download = () => {
+    const downloadLink = process.env.NEXT_PUBLIC_CLIENT_LINK;
 
     return (
         <section id="downloads" className="w-full h-[320px] from-accent to-primary via-secondary bg-radial-[at_10%_150%] text-white flex flex-col items-center justify-center gap-4 p-8">
@@ -11,7 +13,7 @@ const Download = () => {
             <p className="text-text text-sm">Acesse o nosso servidor baixando e instalando o client.</p>
 
             <Button
-                onClick={() => window.open("https://www.mediafire.com/file/49ehf320cnixplh/MU_Dimension_Setup.exe/file")}
+                onClick={() => window.open(downloadLink, "_blank")}
                 className="animate-bounce">
                 Baixar instalador
             </Button>

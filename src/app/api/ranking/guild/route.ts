@@ -1,14 +1,10 @@
 import { getDbConnection } from "@/lib/database";
-import limiter from "@/middlewares/rateLimiter";
 import { restrictAccess } from "@/middlewares/restrictAccess";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(req: NextRequest) {
-   const accessError = restrictAccess(req);
-    if (accessError) return accessError;
-  
-    const limitError = limiter(req);
-    if (limitError) return limitError;
+  const accessError = restrictAccess(req);
+  if (accessError) return accessError;
 
   try {
     const pool = await getDbConnection();
@@ -20,7 +16,10 @@ export async function GET(req: NextRequest) {
       );
 
     if (!result.recordset || result.recordset.length === 0) {
-      return NextResponse.json({ error: "Sem Guilds no Ranking." }, { status: 404 });
+      return NextResponse.json(
+        { error: "Sem Guilds no Ranking." },
+        { status: 404 }
+      );
     }
 
     const guilds = result.recordset.map((guild) => ({
@@ -34,7 +33,7 @@ export async function GET(req: NextRequest) {
   } catch (error) {
     console.error(`[API] Erro ao buscar ranking de guilds: ${error}`);
     return NextResponse.json(
-      { error: "Ocorreu um erro ao buscar o ranking. Tente novamente mais tarde." },
+      { error: "[Erro 1] Contate um administrador." },
       { status: 500 }
     );
   }

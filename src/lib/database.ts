@@ -28,7 +28,7 @@ export async function getDbConnection(): Promise<sql.ConnectionPool> {
     poolPromise = sql
       .connect(config)
       .then((pool) => {
-        console.log("[DB] Conectado! Tentanod realizar query.");
+        console.log("[DB] Conectado! Tentando realizar query.");
         return pool;
       })
       .catch((error) => {
