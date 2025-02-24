@@ -1,20 +1,29 @@
 import { RateLimiterMemory } from "rate-limiter-flexible";
 import { NextRequest, NextResponse } from "next/server";
 
-// 5 requisições por IP a cada 15 minutos
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
+// 🔹 5 requisições por IP a cada 15 minutos
 const rateLimiter = new RateLimiterMemory({
-  points: 5, // Máximo de 5 tentativas
-  duration: 15 * 60, // Tempo de reset: 15 minutos
+  points: 5, 
+  duration: 15 * 60,
 });
+
+// 🔹 Função para pegar o IP real do cliente
+const getClientIp = (req: NextRequest): string => {
+  const forwardedFor = req.headers.get("x-forwarded-for");
+  const realIp = req.headers.get("cf-connecting-ip");
+
+  // Pega o primeiro IP válido da lista de proxies (se houver múltiplos)
+  return (forwardedFor?.split(",")[0] || realIp || "127.0.0.1").trim();
+};
 
 export default async function limiter(req: NextRequest): Promise<NextResponse> {
   try {
-    const ip = req.headers.get("x-forwarded-for") || "127.0.0.1";
+    const ip = getClientIp(req);
+    
+    console.log(`[RateLimiter] Tentativa de acesso com IP: ${ip}`);
+ 
+    await rateLimiter.consume(ip);
 
-    console.log(`[RateLimiter] Tentando acessar com IP: ${ip}`);
-
-    // await rateLimiter.consume(ip);
     return new NextResponse(null, { status: 200 });
   } catch (error) {
     console.error("[RateLimiter] Limite excedido:", error);

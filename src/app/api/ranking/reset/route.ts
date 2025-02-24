@@ -5,13 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 export async function GET(req: NextRequest) {
   try {
     const accessError = restrictAccess(req);
-    if (accessError) {
-      console.error("[API] Acesso restrito:", accessError);
-      return NextResponse.json(
-        { ranking: [], error: "Acesso negado" },
-        { status: 403 }
-      );
-    }
+    if (accessError) return accessError;
 
     const pool = await getDbConnection();
     if (!pool) {

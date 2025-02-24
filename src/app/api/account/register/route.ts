@@ -2,6 +2,7 @@ import { restrictAccess } from "@/middlewares/restrictAccess";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getDbConnection, sql } from "@/lib/database";
+import limiter from "@/middlewares/rateLimiter";
 
 const registerSchema = z.object({
   login: z
@@ -19,7 +20,10 @@ const registerSchema = z.object({
 export async function POST(req: NextRequest): Promise<NextResponse> {
   const accessError = restrictAccess(req);
   if (accessError) return accessError;
- 
+
+  const rateLimitResponse = await limiter(req);
+  if (rateLimitResponse) return rateLimitResponse;
+
   try {
     const body = await req.json();
     const parsedData = registerSchema.safeParse(body);
@@ -32,7 +36,12 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     }
 
     const { login, password, email } = parsedData.data;
-    
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return NextResponse.json({ error: "E-mail inválido." }, { status: 400 });
+    }
+
     const pool = await getDbConnection();
 
     // 🔹 Verifica se usuário já existe
@@ -82,8 +91,11 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       { success: "Usuário registrado com sucesso!" },
       { status: 201 }
     );
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
   } catch (err) {
-    return NextResponse.json({ error: "Não foi possível registrar sua conta." }, { status: 500 });
+    return NextResponse.json(
+      { error: "Não foi possível registrar sua conta." },
+      { status: 500 }
+    );
   }
 }
