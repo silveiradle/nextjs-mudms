@@ -1,46 +1,41 @@
 import { getDbConnection } from "@/lib/database";
-import limiter from "@/middlewares/rateLimiter";
 import { restrictAccess } from "@/middlewares/restrictAccess";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(req: NextRequest) {
   try {
     const accessError = restrictAccess(req);
-    if (accessError) {
-      console.error("[API] Acesso restrito:", accessError);
-      return accessError;
-    }
-
-    const limitError = await limiter(req);
-    if (limitError) {
-      console.error("[API] Rate Limit atingido:", limitError);
-      return limitError;
-    }
+    if (accessError) return accessError;
 
     const pool = await getDbConnection();
-    if (!pool) throw new Error("Falha ao conectar ao banco de dados");
-
-    const result = await pool
-      .request()
-      .query(
-        "SELECT TOP 3 Name, Class, ResetCount FROM Character ORDER BY ResetCount DESC"
+    if (!pool) {
+      console.error("Não foi possível conectar ao banco de dados.");
+      return NextResponse.json(
+        { ranking: null, error: "[Erro 1] Contate um administrador" },
+        { status: 500 }
       );
+    }
 
-    const ranking = result.recordset?.map((player) => ({
-      name: player.Name,
-      class: player.Class,
-      count: player.ResetCount,
-    })) || [];
+    const query = `
+      SELECT TOP 3 Name, Class, ResetCount 
+      FROM Character 
+      ORDER BY ResetCount DESC
+    `;
 
-    console.log("[API] Ranking retornado:", ranking);
+    const result = await pool.request().query(query);
+
+    const ranking =
+      result?.recordset?.map((player) => ({
+        name: player.Name,
+        class: player.Class,
+        count: player.ResetCount,
+      })) || [];
 
     return NextResponse.json({ ranking }, { status: 200 });
-
-  } catch (error: any) {
-    console.error(`[API] Erro ao buscar ranking de resets: ${error.message}`);
-
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  } catch (error) {
     return NextResponse.json(
-      { ranking: [], error: "Erro ao buscar ranking" },
+      {  error: "[Erro 1] Contate um administrador." },
       { status: 500 }
     );
   }

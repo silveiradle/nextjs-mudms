@@ -13,7 +13,7 @@ interface RankingCardProps {
 const RankingCard: React.FC<RankingCardProps> = React.memo(({ charRank, name, charClass, label, value, isLoading }) => {
     const formattedRank = useMemo(() => `#${charRank}`, [charRank]);
 
-    const renderRankColor = (rank:number) => {
+    const renderRankColor = (rank: number) => {
         switch (rank) {
             case 1:
                 return "text-yellow-500";
@@ -53,4 +53,6 @@ const RankingCard: React.FC<RankingCardProps> = React.memo(({ charRank, name, ch
     );
 });
 
-export default RankingCard
+RankingCard.displayName = "RankingCard";
+
+export default RankingCard;

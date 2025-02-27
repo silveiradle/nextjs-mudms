@@ -17,12 +17,12 @@ const registerSchema = z.object({
   email: z.string().email("Email inválido."),
 });
 
-export async function POST(req: NextRequest) {
+export async function POST(req: NextRequest): Promise<NextResponse> {
   const accessError = restrictAccess(req);
   if (accessError) return accessError;
 
-  const limitError = limiter(req);
-  if (limitError) return limitError;
+  const rateLimitResponse = await limiter(req);
+  if (rateLimitResponse) return rateLimitResponse;
 
   try {
     const body = await req.json();
@@ -36,7 +36,11 @@ export async function POST(req: NextRequest) {
     }
 
     const { login, password, email } = parsedData.data;
-    console.log(`[API] Tentativa de registro: ${login}`);
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return NextResponse.json({ error: "E-mail inválido." }, { status: 400 });
+    }
 
     const pool = await getDbConnection();
 
@@ -50,9 +54,8 @@ export async function POST(req: NextRequest) {
       );
 
     if (result.recordset.length > 0) {
-      console.warn(`[API] Tentativa de duplicação bloqueada.`);
       return NextResponse.json(
-        { error: "Erro ao registrar usuário." },
+        { error: "Usuário já existe." },
         { status: 400 }
       );
     }
@@ -67,11 +70,10 @@ export async function POST(req: NextRequest) {
       AccountExpireDate: "1900-01-01 00:00:00",
     };
 
-    // 🔹 Inserir usuário no banco
     await pool
       .request()
       .input("login", sql.VarChar(10), login)
-      .input("password", sql.VarChar(255), password) // Senha criptografada!
+      .input("password", sql.VarChar(255), password)
       .input("email", sql.VarChar(255), email)
       .input("memb_name", sql.VarChar(50), defaultConf.memb_name)
       .input("sno_numb", sql.Int, defaultConf.sno__numb)
@@ -85,14 +87,15 @@ export async function POST(req: NextRequest) {
         VALUES (@login, @password, @email, @memb_name, @sno_numb, @mail_chek, @bloc_code, @ctl1_code, @AccountLevel, @AccountExpireDate)
       `);
 
-    console.log(`[API] Novo usuário criado: ${login}`);
-
     return NextResponse.json(
       { success: "Usuário registrado com sucesso!" },
       { status: 201 }
     );
-  } catch (err: any) {
-    console.error(`[API] Erro no servidor: ${err.message}`);
-    return NextResponse.json({ error: "Erro no servidor." }, { status: 500 });
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  } catch (err) {
+    return NextResponse.json(
+      { error: "Não foi possível registrar sua conta." },
+      { status: 500 }
+    );
   }
 }

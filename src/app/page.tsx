@@ -1,6 +1,6 @@
 import About from "@/components/about";
 import Download from "@/components/download";
-import Hero from "@/components/hero";
+import Hero from "@/components/Hero";
 import Navbar from "@/components/Navbar/Navbar"; 
 import Ranking from "@/components/Ranking";
 import ServerInfo from "@/components/ServerInfo/ServerInfo";

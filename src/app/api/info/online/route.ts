@@ -1,14 +1,10 @@
 import { restrictAccess } from "@/middlewares/restrictAccess";
-import limiter from "@/middlewares/rateLimiter";
 import { NextRequest, NextResponse } from "next/server";
 import { getDbConnection } from "@/lib/database";
 
 export async function GET(req: NextRequest) {
   const accessError = restrictAccess(req);
   if (accessError) return accessError;
-
-  const limitError = await limiter(req);
-  if (limitError) return limitError;
 
   try {
     const pool = await getDbConnection();
@@ -22,13 +18,11 @@ export async function GET(req: NextRequest) {
     const onlineCount = result.recordset?.[0]?.onlineCount || 0;
 
     return NextResponse.json({ online: onlineCount }, { status: 200 });
-  } catch (error: any) {
-    console.error(
-      `[API] Erro interno ao buscar jogadores online: ${error.message}`
-    );
-
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  } catch (error) {
+    
     return NextResponse.json(
-      { error: "Ocorreu um erro inesperado. Tente novamente mais tarde." },
+      { online: null, error: "[Erro 1] Contate um administrador." },
       { status: 500 }
     );
   }

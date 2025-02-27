@@ -1,15 +1,10 @@
 import { getDbConnection } from "@/lib/database";
-import limiter from "@/middlewares/rateLimiter";
 import { restrictAccess } from "@/middlewares/restrictAccess";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(req: NextRequest) {
   const accessError = restrictAccess(req);
   if (accessError) return accessError;
-
-  const limitError = await limiter(req);
-  if (limitError) return limitError;
-
 
   try {
     const pool = await getDbConnection();
@@ -39,10 +34,10 @@ export async function GET(req: NextRequest) {
       },
       { status: 200 }
     );
-  } catch (error: any) {
-    console.error(`[API] Erro ao buscar ranking de Master Resets: ${error.message}`);
+  } catch (error) {
+    console.error(`[API] Erro ao buscar ranking de Master Resets: ${error}`);
     return NextResponse.json(
-      { error: "Ocorreu um erro inesperado. Tente novamente mais tarde." },
+      { error: "[Erro 1] Contate um administrador." },
       { status: 500 }
     );
   }
