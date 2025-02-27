@@ -22,8 +22,7 @@ const config: sql.config = {
 
 let poolPromise: Promise<sql.ConnectionPool>;
 
-export async function getDbConnection(): Promise<sql.ConnectionPool> {
-  console.log("[DB] Tentando conectar com o banco de dados...");
+export async function getDbConnection(): Promise<sql.ConnectionPool> { 
   if (!poolPromise) {
     poolPromise = sql
       .connect(config)
