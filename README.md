@@ -1,4 +1,0 @@
-DB Users:
-HOMEDESK\SQLEXPRESS
-
-Changed

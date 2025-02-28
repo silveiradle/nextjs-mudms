@@ -56,10 +56,20 @@ const RegisterForm = () => {
                 body: JSON.stringify(formData),
             });
 
-            const data = await response.json();
+            const text = await response.text();
+            let data = null;
+
+            if (text) {
+                try {
+                    data = JSON.parse(text);
+                } catch (error) {
+                    console.error("Erro ao fazer parse do JSON:", text, error);
+                    throw new Error("Resposta do servidor inválida.");
+                }
+            }
 
             if (!response.ok) {
-                throw new Error(data.error || "Erro ao registrar. Tente novamente.");
+                throw new Error(data?.error || "Erro ao registrar. Tente novamente.");
             }
 
             setSuccess(true);
@@ -85,7 +95,7 @@ const RegisterForm = () => {
     };
 
     return (
-        <div className="w-full lg:w-3/4 xl:w-4/5 h-fit bg-secondary rounded-lg border-border border-[1px] p-4 lg:p-8 shadow-2xl transition-transform">
+        <div className="w-full lg:w-4/4 xl:w-4/5 h-fit bg-secondary rounded-lg border-border border-[1px] p-4 lg:p-8 shadow-2xl transition-transform">
             <form onSubmit={handleSubmit} className={success ? "hidden" : "flex flex-col gap-4"}>
                 <span className="flex flex-col gap-4">
                     <p className="text-3xl text-white font-bold tracking-wider">Criar conta</p>

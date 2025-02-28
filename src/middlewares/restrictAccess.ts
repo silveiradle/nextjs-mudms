@@ -4,9 +4,17 @@ export function restrictAccess(req: NextRequest): NextResponse | null {
   const origin = req.headers.get("referer") || req.headers.get("origin");
   const clientIp = req.headers.get("x-forwarded-for") || "IP desconhecido";
 
-  if (!origin || !origin.includes(process.env.NEXT_PUBLIC_BASE_URL as string)) {
+  const allowedOrigins = [
+    "http://141.11.128.65:3000",
+    "https://mudimension.com",
+    "http://localhost:3000",
+  ];
+
+  const normalizedOrigin = origin ? origin.replace(/\/$/, "") : null;
+
+  if (!normalizedOrigin || !allowedOrigins.includes(normalizedOrigin)) {
     console.log(
-      `[RestrictAccess] Acesso negado para: ${origin}, IP: ${clientIp}`
+      `[RestrictAccess] Acesso negado para: ${normalizedOrigin}, IP: ${clientIp}`
     );
     return NextResponse.json(
       { error: "Acesso não permitido." },
@@ -14,5 +22,5 @@ export function restrictAccess(req: NextRequest): NextResponse | null {
     );
   }
 
-  return null;
+  return null; // Acesso permitido
 }

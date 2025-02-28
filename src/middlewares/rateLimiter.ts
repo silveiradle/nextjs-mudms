@@ -7,12 +7,10 @@ const rateLimiter = new RateLimiterMemory({
   duration: 15 * 60,
 });
 
-// 🔹 Função para pegar o IP real do cliente
 const getClientIp = (req: NextRequest): string => {
   const forwardedFor = req.headers.get("x-forwarded-for");
   const realIp = req.headers.get("cf-connecting-ip");
 
-  // Pega o primeiro IP válido da lista de proxies (se houver múltiplos)
   return (forwardedFor?.split(",")[0] || realIp || "127.0.0.1").trim();
 };
 

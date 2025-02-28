@@ -1,5 +1,5 @@
-import About from "@/components/about";
-import Download from "@/components/download";
+import About from "@/components/About";
+import Download from "@/components/Download";
 import Hero from "@/components/Hero";
 import Navbar from "@/components/Navbar/Navbar"; 
 import Ranking from "@/components/Ranking";
