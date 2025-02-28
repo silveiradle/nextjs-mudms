@@ -1,8 +1,6 @@
-import { restrictAccess } from "@/middlewares/restrictAccess";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getDbConnection, sql } from "@/lib/database";
-import limiter from "@/middlewares/rateLimiter";
 
 const registerSchema = z.object({
   login: z
@@ -18,11 +16,6 @@ const registerSchema = z.object({
 });
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
-  const accessError = restrictAccess(req);
-  if (accessError) return accessError;
-
-  const rateLimitResponse = await limiter(req);
-  if (rateLimitResponse) return rateLimitResponse;
 
   try {
     const body = await req.json();

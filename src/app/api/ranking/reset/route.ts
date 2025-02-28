@@ -1,12 +1,8 @@
 import { getDbConnection } from "@/lib/database";
-import { restrictAccess } from "@/middlewares/restrictAccess";
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 
-export async function GET(req: NextRequest) {
+export async function GET() {
   try {
-    const accessError = restrictAccess(req);
-    if (accessError) return accessError;
-
     const pool = await getDbConnection();
     if (!pool) {
       console.error("Não foi possível conectar ao banco de dados.");
@@ -32,10 +28,10 @@ export async function GET(req: NextRequest) {
       })) || [];
 
     return NextResponse.json({ ranking }, { status: 200 });
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
   } catch (error) {
     return NextResponse.json(
-      {  error: "[Erro 1] Contate um administrador." },
+      { error: "[Erro 1] Contate um administrador." },
       { status: 500 }
     );
   }

@@ -1,10 +1,4 @@
-import { restrictAccess } from "@/middlewares/restrictAccess";
-import { NextRequest } from "next/server";
-
-export async function GET(req: NextRequest) {
- const accessError = restrictAccess(req);
-  if (accessError) return accessError;
-
+export async function GET() {
   return new Response(
     JSON.stringify({
       status: [

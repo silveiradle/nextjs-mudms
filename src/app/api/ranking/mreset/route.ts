@@ -1,11 +1,7 @@
 import { getDbConnection } from "@/lib/database";
-import { restrictAccess } from "@/middlewares/restrictAccess";
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 
-export async function GET(req: NextRequest) {
-  const accessError = restrictAccess(req);
-  if (accessError) return accessError;
-
+export async function GET() {
   try {
     const pool = await getDbConnection();
 
