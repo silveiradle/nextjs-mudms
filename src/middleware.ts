@@ -7,7 +7,7 @@ const BAN_DURATION = 7 * 24 * 60 * 60 * 1000; // 7 dias
 
 export function middleware(req: NextRequest) {
   const clientIp =
-    req.headers.get("x-forwarded-for") || req.ip || "IP desconhecido";
+    req.headers.get("x-forwarded-for") || "IP desconhecido";
   const requestedRoute = req.nextUrl.pathname;
 
   console.log(`[LOG] Acesso detectado: ${clientIp} -> ${requestedRoute}`);
