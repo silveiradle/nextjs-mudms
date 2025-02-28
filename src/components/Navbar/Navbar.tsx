@@ -33,7 +33,10 @@ const Navbar = () => {
                 <Image
                     width={45}
                     height={45}
-                    src="/assets/images/logo.png" className="h-10 w-10" alt="Logo MU Dimension" />
+                    src="/assets/images/logo.png" 
+                    alt="Logo MU Dimension"
+                    style={{ width: "auto", height: "auto" }}
+                />
                 <span className="font-bold text-white inline-flex gap-1">
                     MU <span className="text-accent">DIMENSION</span>
                 </span>
