@@ -114,7 +114,7 @@ const RegisterForm = () => {
                             placeholder={placeholder}
                             value={formData[name as keyof typeof formData]}
                             onChange={handleInputChange}
-                            className="text-gray-400 w-full px-4 py-2 bg-primary border-[1px] placeholder:text-gray-800 border-border rounded-lg focus:border-accent"
+                            className="text-gray-400 w-full px-4 py-2 bg-primary border-[1px] placeholder:text-gray-800 border-border rounded-lg focus:border-accent "
                             disabled={loading}
                         />
                         <div className="flex flex-row justify-between items-center">

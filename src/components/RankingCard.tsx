@@ -28,7 +28,7 @@ const RankingCard: React.FC<RankingCardProps> = React.memo(({ charRank, name, ch
 
     return (
         <article
-            className="h-[150px] w-[300px] bg-gradient-to-br from-primary to-secondary hover:scale-105 transition-transform p-4 rounded-lg border-[1px] border-border flex flex-row items-center cursor-default text-white"
+            className="h-[150px] w-[300px] bg-gradient-to-br from-primary to-secondary hover:scale-105 transition-transform p-4 rounded-lg border-[1px] border-border flex flex-row items-center cursor-default text-white "
             aria-label={`Ranking ${charRank} - ${name ?? "desconhecido"}`}
         >
             <div className="h-full w-full flex flex-col">

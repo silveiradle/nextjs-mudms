@@ -47,7 +47,7 @@ const Ranking = () => {
     return (
         <div
             id="ranking"
-            className="p-4 grid grid-cols-1 gap-4 md:gap-12 md:flex md:flex-row md:justify-center md:items-center mx-auto w-full place-items-center"
+            className=" p-4 grid grid-cols-1 gap-4 md:gap-12 md:flex md:flex-row md:justify-center md:items-center mx-auto w-full place-items-center"
         >  {
                 isLoading ? <p className="text-accent animate-pulse">Calculando ranking ...</p>
                     : ranking === null ?

@@ -10,7 +10,7 @@ const Hero = () => {
                 <div className="flex flex-col items-center justify-center gap-4 text-white w-3/5 mx-auto">
                     <figure className="flex flex-col items-center">
                         <Image
-                            src="/assets/images/logo.png"
+                            src="/assets/images/logo.png "
                             alt="Logotipo do servidor MU Dimension"
                             width={300}
                             height={150}

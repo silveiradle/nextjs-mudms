@@ -13,7 +13,7 @@ const About = () => {
                 <h2 className="text-6xl font-bold tracking-wide text-red-500">NOSSA HISTÓRIA</h2>
 
                 <p className="mt-6 text-lg leading-relaxed text-text">
-                    Em meados de <b>2009</b>, três amigos compartilharam uma paixão que marcou uma geração: <strong>MU Online</strong>.
+                    Em meados de <b> 2009</b>, três amigos compartilharam uma paixão que marcou uma geração: <strong>MU Online</strong>.
                     Durante anos, mergulharam em aventuras épicas nos lendários servidores <strong>Reflect MU</strong> e <strong>MuAway</strong>,
                     explorando cada canto do jogo, conquistando desafios e construindo memórias inesquecíveis.
                 </p>
