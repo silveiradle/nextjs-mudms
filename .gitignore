@@ -4,48 +4,49 @@
 /node_modules
 /.pnp
 .pnp.*
+
+# Yarn (caso esteja usando)
 .yarn/*
 !.yarn/patches
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
 
-# testing
+# Package managers lock files (se usar npm, mantenha apenas package-lock.json)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Test coverage reports
 /coverage
 
-# next.js
+# Next.js build outputs
 /.next/
-/out/
+out/
 
-# production
+# Build outputs para produção
 /build
 
-# misc
+# Cache do Next.js e otimizações do SWC
+/.turbo
+/.swc
+
+# Arquivos e logs temporários
 .DS_Store
 *.pem
-
-# debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
-
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-
-
-# Nunca suba esses arquivos para o Git
+# Arquivos de ambiente (nunca suba esses arquivos para evitar vazamento de credenciais)
 .env
 .env.local
 .env.*.local
 
+# Next.js TypeScript config
+*.tsbuildinfo
+next-env.d.ts
 
-# Next build
-.next
+# Vercel (caso esteja usando)
+.vercel

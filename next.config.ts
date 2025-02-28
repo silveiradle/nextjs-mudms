@@ -2,7 +2,6 @@
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false, // Esconde que o app usa Next.js (segurança básica)
-  swcMinify: true, // Minifica o código JavaScript na build
   compress: true, // Ativa Gzip para dificultar inspeção
   
   async redirects() {
