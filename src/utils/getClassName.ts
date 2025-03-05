@@ -1,21 +1,21 @@
 const getClassName = (classId: number): string => {
   const classMap: { [key: number]: string } = {
-    0: "Dark Wizard",
-    1: "Soul Master",
-    2: "Grand Master",
-    16: "Dark Knight",
-    17: "Blade Knight",
-    18: "Blade Master",
-    32: "Elf",
-    33: "Muse Elf",
-    34: "High Elf",
-    48: "Magic Gladiator",
-    49: "Duel Master",
-    64: "Dark Lord",
-    65: "Lord Emperor",
-    80: "Summoner",
-    81: "Bloody Summoner",
-    82: "Dimension Master",
+    0: "Dark Wizard", // DW
+    1: "Soul Master", // DW
+    2: "Grand Master", // DW
+    16: "Dark Knight", // DK
+    17: "Blade Knight", // DK
+    18: "Blade Master", // DK
+    32: "Elf", // FE
+    33: "Muse Elf", // FE
+    34: "High Elf", // FE
+    48: "Magic Gladiator", // MG
+    49: "Duel Master", // MG
+    64: "Dark Lord", // DL
+    65: "Lord Emperor", // DL
+    80: "Summoner", // SU
+    81: "Bloody Summoner", // SU
+    82: "Dimension Master", // SU
   };
   return classMap[classId] || "Unknown Class";
 };

@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { smoothScrollTo } from "../../utils/smoothScrollTo";
-import PlayersOnline from "./PlayersOnline";
+import Link from "next/link";
+import PlayersOnline from "../PlayersOnline";
 
 const Navbar = () => {
     const routes = [
@@ -33,7 +34,7 @@ const Navbar = () => {
                 <Image
                     width={45}
                     height={45}
-                    src="/assets/images/logo.png" 
+                    src="/assets/images/logo.png"
                     alt="Logo MU Dimension"
                     style={{ width: "auto", height: "auto" }}
                 />
@@ -47,22 +48,32 @@ const Navbar = () => {
                     <li key={route.ref}>
                         <button
                             onClick={() => handleScroll(route.ref)}
-                            className="hover:border-b-[1px] px-4 border-accent rounded-md transition-colors focus:outline-none focus:border-b-[1px] cursor-pointer hover:bg-accent-hover hover:text-white"
+                            className="px-4 py-1 rounded-md transition-colors focus:outline-none cursor-pointer hover:bg-accent-hover hover:text-white"
                         >
                             {route.label}
                         </button>
                     </li>
                 ))}
+
                 <button
                     onClick={() => window.open(discordLink, "_blank", "noopener,noreferrer")}
-                    className="hover:border-b-[1px] px-4 border-accent rounded-md transition-colors focus:outline-none focus:border-b-[1px] cursor-pointer hover:bg-accent-hover hover:text-white"
+                    className="px-4 py-1 rounded-md transition-colors focus:outline-none cursor-pointer hover:bg-accent-hover hover:text-white"
                 >
                     Discord
                 </button>
+
             </ul>
 
+            <div className="flex flex-row items-center justify-center gap-2">
+                <PlayersOnline />
 
-            <PlayersOnline />
+                <Link href={"/login"} className="hidden px-4 py-1 text-white bg-gradient-to-r from-accent hover:bg-gradient-r hover:from-accent hover:to-accent transition-colors to-secondary rounded-md border-[1px] border-accent">
+                    Painel →
+                </Link>
+            </div>
+
+
+
         </nav>
     );
 };

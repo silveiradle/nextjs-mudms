@@ -1,0 +1,30 @@
+export default interface Character {
+  accountID: string;
+  name: string;
+  level: number;
+  class: number;
+  experience: number; 
+  strength: number;
+  ctlCode: number;
+  masterResetCount: number;
+  dexterity: number;
+  vitality: number;
+  energy: number;
+  leadership: number;
+  money: number;
+  life: number;
+  maxLife: number;
+  mana: number;
+  maxMana: number;
+  bp: number;
+  maxBp: number;
+  shield: number;
+  maxShield: number;
+  resets: number;
+  pkLevel: number;
+  heroTotal: number;
+  duelTotal: number;
+  mapNumber: number;
+  mapPosX: number;
+  mapPosY: number;
+}

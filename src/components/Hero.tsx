@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";  
+import Image from "next/image";
 import RegisterForm from "./RegisterForm";
 
 const Hero = () => {
@@ -13,7 +13,7 @@ const Hero = () => {
                             src="/assets/images/logo.png"
                             alt="Logotipo do servidor MU Dimension"
                             width={300}
-                            height={150} 
+                            height={150}
                             style={{ width: "auto", height: "auto" }}
                         />
                         <figcaption className="sr-only">Logotipo do servidor MU Dimension</figcaption>
@@ -22,6 +22,7 @@ const Hero = () => {
                     <h1 id="header-title" className="inline-flex gap-2 text-4xl font-bold">
                         <span>MU</span>
                         <span className="text-accent">DIMENSION</span>
+
                     </h1>
 
                     <h2 className="md:text-lg lg:text-xl">Sua diversão começa aqui!</h2>
